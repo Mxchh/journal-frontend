@@ -1,0 +1,83 @@
+.edit-mood-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(12, 27, 44, 0.5);
+    backdrop-filter: blur(3px);
+}
+
+.edit-mood-modal {
+    width: min(100%, 460px);
+    padding: 30px;
+    border: 1px solid rgba(38, 54, 72, 0.08);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(0, 20, 45, 0.24);
+}
+
+.edit-mood-modal h2 {
+    margin: 0 0 22px;
+    color: #263648;
+    font-size: 1.45rem;
+}
+
+.edit-mood-modal .mood p,
+.edit-mood-modal .color p {
+    margin: 16px 0 7px;
+    color: #34465a;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.edit-mood-modal .mood input[type="text"] {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #d8e0e9;
+    border-radius: 8px;
+    background: #fbfcfe;
+    color: #263648;
+    font: inherit;
+}
+
+.edit-mood-modal .color input[type="color"] {
+    width: 50px;
+    height: 42px;
+    padding: 3px;
+    border: 1px solid #d8e0e9;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.edit-mood-modal .cancel-save-button {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.edit-mood-modal .cancel-save-button button {
+    min-height: 42px;
+    padding: 9px 15px;
+    border: 1px solid #d8e0e9;
+    border-radius: 8px;
+    background: #fff;
+    color: #526274;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.edit-mood-modal .cancel-save-button button:last-child {
+    border-color: #168bff;
+    background: #168bff;
+    color: #fff;
+}
+
+.edit-mood-modal .cancel-save-button button:last-child:hover {
+    background: #0876e3;
+}

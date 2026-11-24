@@ -6,7 +6,8 @@ import Register from "./pages/Registration";
 import Layout from "./components/Layout";
 import Login from "./pages/Login";
 import Statistic from "./pages/Statistics";
-import EditProfile from "./components/EditProfile";
+import EditProfile from "./pages/EditProfile";
+import Mood from "./pages/MoodAdmin";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
           <Route path="/logout" element={<Logout />} />
           <Route path="/statistic" element={<Statistic/>}></Route>
           <Route path="/profile" element={<EditProfile />} />
+          <Route path="/moods" element={<Mood />}></Route>
         </Route>
         <Route path="/register" element={<Register />} />
         <Route path='/login' element={<Login />} />

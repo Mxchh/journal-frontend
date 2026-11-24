@@ -1,0 +1,160 @@
+.mood-admin-page {
+    width: 100%;
+    max-width: 1440px;
+    min-height: calc(100vh - 60px);
+    margin: 0 auto;
+    padding: 25px 16px 48px;
+    color: #263648;
+}
+
+.mood-admin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.mood-admin-header h1 {
+    margin: 3px 0 8px;
+    color: #263648;
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 700;
+}
+
+.mood-admin-eyebrow {
+    margin: 0;
+    color: #3381ff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mood-admin-subtitle {
+    margin: 0;
+    color: #718096;
+    font-size: 0.98rem;
+}
+
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.mood-card {
+    min-width: 0;
+    padding: 20px;
+    border: 1px solid rgba(38, 54, 72, 0.07);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mood-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.12);
+}
+
+.mood-card-id {
+    color: #8a97a6;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.mood-card-name-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 17px 0 14px;
+}
+
+.mood-card-name-row h2 {
+    overflow: hidden;
+    margin: 0;
+    color: #263648;
+    font-size: 1.15rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mood-color-swatch {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 1px rgba(38, 54, 72, 0.14), 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.mood-card-color {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #f0f5ff;
+    color: #4d6d9b;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.mood-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.mood-card-actions button {
+    display: inline-flex;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #344457;
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.mood-card-actions .mood-delete-button {
+    color: #b83240;
+}
+
+.mood-action-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 5px;
+}
+
+.mood-card-actions button:hover {
+    text-decoration: underline;
+}
+
+.mood-card-actions button:focus-visible {
+    border-radius: 3px;
+    outline: 3px solid rgba(22, 139, 255, 0.3);
+    outline-offset: 3px;
+}
+
+.mood-state {
+    margin: 20px 0;
+    padding: 18px 20px;
+    border-radius: 10px;
+    background: #fff;
+    color: #68788a;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+.mood-state-error {
+    border-left: 4px solid #d94b57;
+    color: #a92f3b;
+}
+
+.mood-empty {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+

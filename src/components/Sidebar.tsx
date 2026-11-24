@@ -27,6 +27,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
           <nav aria-label="Main navigation">
             <Link to="/">Dashboard</Link>
             <Link to="/statistic">Statistic</Link>
+            <Link to="/moods">Mood Admin</Link>
           </nav>
           <button className="sidebar-logout" onClick={handleLogout}>Logout</button>
         </div>

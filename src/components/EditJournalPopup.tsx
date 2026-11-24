@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import "./MoodJournalForm.css";
 
 interface Journal {
   id: number;
@@ -6,6 +7,11 @@ interface Journal {
   title: string;
   mood: string;
   description: string;
+}
+interface Mood {
+    mood: string;
+    id: number;
+    color: string;
 }
 
 interface Props {
@@ -20,6 +26,7 @@ function EditJournalPopup({
     onClose,
 }:Props){
 
+    const [getMoods, setGetMoods] = useState<Mood[]>([]);
   const [date, setDate] = useState(journal.date);
 const [title, setTitle] = useState(journal.title);
 const [mood, setMood] = useState(journal.mood);
@@ -31,6 +38,36 @@ useEffect(() => {
   setDescription(journal.description);
 }, [journal]);
     
+  useEffect (()=> {
+    let isActive = true;
+
+    async function fetchMood() {
+      try {
+        const token = localStorage.getItem("token");
+        if (!token) throw new Error("Please log in to load moods.");
+
+        const response = await fetch("http://127.0.0.1:8000/api/moods",{
+          headers: {
+            Accept: "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        });
+
+        if(!response.ok) {
+          throw new Error(`Could not load moods (${response.status})`)
+        }
+
+        const data: Mood[] = await response.json();
+        if (isActive) setGetMoods(data);
+      }
+      catch(error) {
+        console.error("Unable to load moods:", error);
+      }
+    }
+    fetchMood();
+    return () => { isActive = false; };
+  }, []);
+ 
 
     const handleSave = async () => {
       const editEntry = {
@@ -64,9 +101,9 @@ useEffect(() => {
     return (
  <>
       {isOpen && (
-        <div className="popup">
-          <div className="popup-content">
-            <h2>Edit Journal Entry</h2>
+        <div className="form-modal-backdrop">
+          <div className="form-modal" role="dialog" aria-modal="true" aria-labelledby="edit-journal-title">
+            <h2 id="edit-journal-title">Edit Journal Entry</h2>
             <div className="date">
               <p>Date</p>
               <input
@@ -88,20 +125,19 @@ useEffect(() => {
                 <p>Mood</p>
                 <select name="mood" id="mood" value={mood} onChange={(e)=>setMood(e.target.value)}>
                   <option value="">Select a mood</option>
-                  <option value="happy">Happy</option>
-                  <option value="excited">Excited</option>
-                  <option value="sad">Sad</option>
-                  <option value="calm">Calm</option>
-                  <option value="neutral">Neutral</option>
-                  <option value="angry">Angry</option>
-                  <option value="stressed">Stressed</option>
+                  {mood && !getMoods.some((item) => item.mood === mood) && (
+                    <option value={mood}>{mood}</option>
+                  )}
+                  {getMoods.map((item)=>(
+                    <option key={item.id} value={item.mood}>{item.mood}</option>
+                  ))}
                 </select>
             </div>
             <div className="description">
               <p>Journal Entry</p>
               <textarea name="description" id="description" value={description} placeholder="Write about your day..." onChange={(e)=>setDescription(e.target.value)} cols={50} rows={5}></textarea>
             </div>
-            <div className="cancel-save-button">
+            <div className="form-modal-actions">
               <button onClick={onClose}>Cancel</button>
               <button onClick={handleSave}>Save</button>
             </div>

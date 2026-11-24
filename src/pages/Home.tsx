@@ -12,6 +12,7 @@ interface Journal {
   mood: string;
   description: string;
 }
+
 interface StreakProps {
   current_streak: number;
   week_progress: number;
@@ -77,6 +78,7 @@ function Home() {
         setError(error.message);
       });
   }, []);
+
 
   const handleDelete = async () => {
     if (selectedId === null) return;
@@ -160,8 +162,8 @@ function Home() {
                   Edit
                 </button>
                 <button
+                  className="journal-delete-button"
                   onClick={() => {
-                    console.log("Delete clicked", journal.id);
                     setSelectedId(journal.id);
                     setShowDelete(true);
                   }}

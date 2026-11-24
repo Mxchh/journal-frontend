@@ -13,13 +13,13 @@ function DeleteConfirmation({
   if (!isOpen) return null;
 
   return (
-    <div className="popup">
-      <div className="popup-content">
-        <h3>Delete Journal?</h3>
-        <p>This action cannot be undone</p>
-        <div className="popup-button">
-          <button onClick={onCancel}>Cancel</button>
-          <button onClick={onConfirm}>Delete</button>
+    <div className="delete-confirmation-backdrop">
+      <div className="delete-confirmation-dialog" role="dialog" aria-modal="true" aria-labelledby="delete-journal-title">
+        <h2 id="delete-journal-title">Delete journal?</h2>
+        <p>This action cannot be undone.</p>
+        <div className="delete-confirmation-actions">
+          <button type="button" onClick={onCancel}>Cancel</button>
+          <button type="button" onClick={onConfirm}>Delete journal</button>
         </div>
       </div>
     </div>

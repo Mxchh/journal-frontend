@@ -1,5 +1,12 @@
 import "./NewEntryPopup.css";
-import { useState } from "react";
+import "./MoodJournalForm.css";
+import { useState, useEffect } from "react";
+
+interface Mood {
+    mood: string,
+    id: number,
+    color:string,
+}
 
 function NewEntryPopup() {
   const [showModal, setShowModal] = useState(false);
@@ -8,7 +15,30 @@ function NewEntryPopup() {
   const [mood, setMood] = useState("");
   const[description, setDescription] = useState("");
   const token = localStorage.getItem("token");
+    const [getMoods, setGetMoods] = useState<Mood[]>([]);
 
+    useEffect (() => {
+        async function fetchMoods() {
+            try {
+                const response = await fetch("http://127.0.0.1:8000/api/moods", {
+                    headers:{
+                        Accept: "application/json",
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+                if (!response.ok) {
+                    throw new Error(`Could not load moods (${response.status})`);
+                }
+
+                const data = await response.json();
+                setGetMoods(data);
+            }
+            catch(error) {
+                console.error("Unable to load moods", error);
+            }
+        }
+        fetchMoods();
+    }, []);
 
   const handleSave = async () => {
     
@@ -55,9 +85,9 @@ function NewEntryPopup() {
         <button onClick={() => setShowModal(true)}>New Entry</button>
       </div>
       {showModal && (
-        <div className="popup">
-          <div className="popup-content">
-            <h2>Create New Entry</h2>
+        <div className="form-modal-backdrop">
+          <div className="form-modal" role="dialog" aria-modal="true" aria-labelledby="new-entry-title">
+            <h2 id="new-entry-title">Create New Entry</h2>
             <div className="date">
               <p>Date</p>
               <input
@@ -79,20 +109,16 @@ function NewEntryPopup() {
                 <p>Mood</p>
                 <select name="mood" id="mood" value={mood} onChange={(e)=>setMood(e.target.value)}>
                   <option value="">Select a mood</option>
-                  <option value="happy">Happy</option>
-                  <option value="excited">Excited</option>
-                  <option value="sad">Sad</option>
-                  <option value="calm">Calm</option>
-                  <option value="neutral">Neutral</option>
-                  <option value="angry">Angry</option>
-                  <option value="stressed">Stressed</option>
+                  {getMoods.map((item)=>(
+                    <option key={item.id} value={item.mood}>{item.mood}</option>
+                  ))}
                 </select>
             </div>
             <div className="description">
               <p>Journal Entry</p>
               <textarea name="description" id="description" value={description} placeholder="Write about your day..." onChange={(e)=>setDescription(e.target.value)} cols={50} rows={5}></textarea>
             </div>
-            <div className="cancel-save-button">
+            <div className="form-modal-actions">
               <button onClick={() => setShowModal(false)}>Cancel</button>
               <button onClick={handleSave}>Save</button>
             </div>

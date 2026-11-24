@@ -1,12 +1,66 @@
-.popup .popup-content .popup-button button {
-background-color: rgb(22, 22, 205);
-    color: white;
-    padding: 10px;
-    border-radius: 5px;
-    border: none;
+.delete-confirmation-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    background: rgba(20, 32, 48, 0.48);
 }
 
-.popup .popup-content .popup-button {
+.delete-confirmation-dialog {
+    width: min(100%, 420px);
+    padding: 24px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+}
+
+.delete-confirmation-dialog h2 {
+    margin: 0 0 10px;
+    color: #263648;
+    font-size: 1.25rem;
+}
+
+.delete-confirmation-dialog p {
+    margin: 0;
+    color: #68788a;
+}
+
+.delete-confirmation-actions {
     display: flex;
-    gap: 5px;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.delete-confirmation-actions button {
+    padding: 9px 14px;
+    border: 1px solid #d8e0e9;
+    border-radius: 8px;
+    background: #fff;
+    color: #344457;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.delete-confirmation-actions button:last-child {
+    border-color: #c93d4b;
+    background: #c93d4b;
+    color: #fff;
+}
+
+.delete-confirmation-actions button:focus-visible {
+    outline: 3px solid rgba(22, 139, 255, 0.3);
+    outline-offset: 2px;
+}
+
+.delete-confirmation-actions button:last-child:focus-visible {
+    outline-color: rgba(201, 61, 75, 0.3);
+}
+
+.delete-confirmation-actions button:disabled {
+    cursor: wait;
+    opacity: 0.65;
 }

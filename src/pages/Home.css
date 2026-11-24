@@ -74,9 +74,26 @@ body {
     display: flex;
     align-items: center;
     border: none;
-    background-color: #fff;
+    padding: 0;
+    background-color: transparent;
+    color: #344457;
     font-size: 14px;
     cursor: pointer;
+    transition: color 0.18s ease;
+}
+
+.home-container .journal-grid .journal-card .card-button .journal-delete-button {
+    color: #b83240;
+}
+
+.home-container .journal-grid .journal-card .card-button button:hover {
+    text-decoration: underline;
+}
+
+.home-container .journal-grid .journal-card .card-button button:focus-visible {
+    border-radius: 3px;
+    outline: 3px solid rgba(22, 139, 255, 0.3);
+    outline-offset: 3px;
 }
 
 .home-container .journal-grid .journal-card .card-button button .icon {

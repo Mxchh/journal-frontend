@@ -1,5 +1,5 @@
 import "./Header.css";
-import ProfilePhoto from "../pages/ProfilePhoto";
+import ProfilePhoto from "./ProfilePhoto";
 
 type HeaderProps = {
   title: string;
