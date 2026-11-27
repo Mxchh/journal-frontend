@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../lib/api";
 import "./NewEntryPopup.css";
 import "./MoodJournalForm.css";
 import { useState, useEffect } from "react";
@@ -20,7 +21,7 @@ function NewEntryPopup() {
     useEffect (() => {
         async function fetchMoods() {
             try {
-                const response = await fetch("http://127.0.0.1:8000/api/moods", {
+                const response = await fetch(`${API_BASE_URL}/api/moods`, {
                     headers:{
                         Accept: "application/json",
                         Authorization: `Bearer ${token}`,
@@ -49,7 +50,7 @@ function NewEntryPopup() {
     };
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/journals",
+      const response = await fetch(`${API_BASE_URL}/api/journals`,
         {
           method: 'POST',
           headers: {
@@ -130,3 +131,5 @@ function NewEntryPopup() {
 }
 
 export default NewEntryPopup;
+
+

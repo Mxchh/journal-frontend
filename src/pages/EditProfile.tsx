@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../lib/api";
 import "./EditProfile.css";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
@@ -30,7 +31,7 @@ export default function EditProfile() {
       return;
     }
 
-    fetch(`http://127.0.0.1:8000/api/profile/${userId}`, {
+    fetch(`${API_BASE_URL}/api/profile/${userId}`, {
       headers: {
         Accept: "application/json",
         Authorization: `Bearer ${token}`,
@@ -83,7 +84,7 @@ export default function EditProfile() {
     setSaving(true);
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/api/profile/${userId}`,
+        `${API_BASE_URL}/api/profile/${userId}`,
         {
           method: "PATCH",
           headers: {
@@ -142,7 +143,7 @@ export default function EditProfile() {
               src={
                 profilePhoto.startsWith("http")
                   ? profilePhoto
-                  : `http://127.0.0.1:8000/storage/${profilePhoto}`
+                  : `${API_BASE_URL}/storage/${profilePhoto}`
               }
               alt="Your profile"
             />
@@ -212,3 +213,5 @@ export default function EditProfile() {
     </div>
   );
 }
+
+

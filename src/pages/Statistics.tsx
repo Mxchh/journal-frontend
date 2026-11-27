@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../lib/api";
 import {
   Bar,
   BarChart,
@@ -96,13 +97,13 @@ export default function Statistic() {
           writingRhythmResponse,
           commonMoodResponse,
         ] = await Promise.all([
-          fetch("http://127.0.0.1:8000/api/statistics", { headers }),
-          fetch("http://127.0.0.1:8000/api/streak", { headers }),
-          fetch("http://127.0.0.1:8000/api/statistics/words", { headers }),
-          fetch("http://127.0.0.1:8000/api/statistics/writing-rhythm", {
+          fetch(`${API_BASE_URL}/api/statistics`, { headers }),
+          fetch(`${API_BASE_URL}/api/streak`, { headers }),
+          fetch(`${API_BASE_URL}/api/statistics/words`, { headers }),
+          fetch(`${API_BASE_URL}/api/statistics/writing-rhythm`, {
             headers,
           }),
-          fetch("http://127.0.0.1:8000/api/statistics/common-mood", {headers,}),
+          fetch(`${API_BASE_URL}/api/statistics/common-mood`, {headers,}),
         ]);
 
         if (
@@ -299,3 +300,5 @@ export default function Statistic() {
     </div>
   );
 }
+
+

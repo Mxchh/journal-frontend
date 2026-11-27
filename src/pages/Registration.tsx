@@ -1,5 +1,7 @@
+import { API_BASE_URL } from "../lib/api";
 import { useState } from "react";
-import "./Registration.css";
+import { Link } from "react-router-dom";
+import "./Auth.css";
 
 export default function Register() {
   const [username, setUsername] = useState("");
@@ -16,7 +18,7 @@ export default function Register() {
     }
 
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/register", {
+      const response = await fetch(`${API_BASE_URL}/api/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -45,44 +47,70 @@ export default function Register() {
   };
 
   return (
-    <>
-    <div className="journal-image">
-      <div className="container">
-        <div className="box">
+    <main className="auth-page">
+      <section className="auth-card auth-card-register" aria-labelledby="register-title">
+        <p className="auth-eyebrow">START YOUR JOURNAL</p>
+        <h1 id="register-title">Create your account</h1>
+        <p className="auth-description">Make a little room for your thoughts.</p>
 
-      <h2>Register</h2>
-      <form onSubmit={handleRegister}>
-        <div>
-          <label>Username</label>
-          <br />
-          <input
-            type="text"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)} required
-          />
-        </div>
-        <div>
-            <label>Email</label>
-            <br />
-            <input type="email" value={email} onChange = {(e)=> setEmail(e.target.value)} required />
-        </div>
-        <div>
-            <label>Password</label>
-            <br />
-            <input type="password" value={password} onChange = {(e)=>setPassword(e.target.value)} required/>
-        </div>
+        <form className="auth-form" onSubmit={handleRegister}>
+          <div className="auth-field">
+            <label htmlFor="register-username">Username</label>
+            <input
+              id="register-username"
+              type="text"
+              autoComplete="username"
+              placeholder="Choose a username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+            />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-email">Email address</label>
+            <input
+              id="register-email"
+              type="email"
+              autoComplete="email"
+              placeholder="you@example.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-password">Password</label>
+            <input
+              id="register-password"
+              type="password"
+              autoComplete="new-password"
+              placeholder="Create a password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </div>
+          <div className="auth-field">
+            <label htmlFor="register-confirm-password">Confirm password</label>
+            <input
+              id="register-confirm-password"
+              type="password"
+              autoComplete="new-password"
+              placeholder="Enter your password again"
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+            />
+          </div>
+          <button className="auth-submit" type="submit">Create account</button>
+        </form>
 
-        <div>
-            <label>Confirm Password</label>
-            <br />
-            <input type="password" value={confirmPassword} onChange = {(e)=>setConfirmPassword(e.target.value)} required/>
-        </div>
-        <br />
-        <button type="submit">Register</button>
-      </form>
-        </div>
-      </div>
-      </div>
-    </>
+        <p className="auth-switch-link">
+          Already have an account? <Link to="/login">Sign in</Link>
+        </p>
+      </section>
+    </main>
   );
 }
+
+

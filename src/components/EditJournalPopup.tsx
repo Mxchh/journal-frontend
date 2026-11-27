@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../lib/api";
 import { useState, useEffect } from "react";
 import "./MoodJournalForm.css";
 
@@ -46,7 +47,7 @@ useEffect(() => {
         const token = localStorage.getItem("token");
         if (!token) throw new Error("Please log in to load moods.");
 
-        const response = await fetch("http://127.0.0.1:8000/api/moods",{
+        const response = await fetch(`${API_BASE_URL}/api/moods`,{
           headers: {
             Accept: "application/json",
             Authorization: `Bearer ${token}`,
@@ -75,7 +76,7 @@ useEffect(() => {
         };
         try {
           const token = localStorage.getItem('token');
-            const response = await fetch(`http://127.0.0.1:8000/api/journals/${journal.id}`,
+            const response = await fetch(`${API_BASE_URL}/api/journals/${journal.id}`,
                 {
                     method: "PUT",
                     headers: {
@@ -149,3 +150,5 @@ useEffect(() => {
 }
 
 export default EditJournalPopup;
+
+

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../lib/api";
 import './MoodAdmin.css';
 import {useState, useEffect} from "react";
 import CreateMoodPopup from "../components/CreateMoodAdmin"
@@ -36,7 +37,7 @@ export default function Mood() {
                 throw new Error("You are not logged in. Please log in and try again.");
             }
 
-            const response = await fetch(`http://127.0.0.1:8000/api/moods/${deletingMood.id}`, {
+            const response = await fetch(`${API_BASE_URL}/api/moods/${deletingMood.id}`, {
                 method: "DELETE",
                 headers: {
                     Accept: "application/json",
@@ -65,7 +66,7 @@ export default function Mood() {
                 throw new Error("You are not logged in. Please log in and try again.");
             }
 
-            const response = await fetch("http://127.0.0.1:8000/api/moods",{
+            const response = await fetch(`${API_BASE_URL}/api/moods`,{
                 headers: {
                     Accept: "application/json",
                     Authorization: `Bearer ${token}`,
@@ -153,3 +154,5 @@ export default function Mood() {
     );
 
 }
+
+

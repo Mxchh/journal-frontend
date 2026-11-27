@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../lib/api";
 import { useState, useEffect } from "react";
 import "./Home.css";
 import NewEntryPopup from "../components/NewEntryPopup";
@@ -40,7 +41,7 @@ function Home() {
       try {
         const token = localStorage.getItem("token");
 
-        const response = await fetch("http://127.0.0.1:8000/api/streak", {
+        const response = await fetch(`${API_BASE_URL}/api/streak`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -59,7 +60,7 @@ function Home() {
   useEffect(() => {
     const token = localStorage.getItem("token");
 
-    fetch("http://127.0.0.1:8000/api/journals", {
+    fetch(`${API_BASE_URL}/api/journals`, {
       headers: {
         Accept: "application/json",
         Authorization: `Bearer ${token}`,
@@ -86,7 +87,7 @@ function Home() {
     try {
       const token = localStorage.getItem("token");
       const response = await fetch(
-        `http://127.0.0.1:8000/api/journals/${selectedId}`,
+        `${API_BASE_URL}/api/journals/${selectedId}`,
         {
           method: "DELETE",
           headers: {
@@ -234,3 +235,5 @@ function Home() {
 }
 
 export default Home;
+
+

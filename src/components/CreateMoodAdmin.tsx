@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../lib/api";
 import "./CreateMoodAdmin.css";
 import "./MoodJournalForm.css";
 import {useState} from "react";
@@ -9,7 +10,6 @@ export default function CreateMoodPopup() {
     const [mood, setMood] = useState("");
     const [color, setColor] = useState("");
     const token = localStorage.getItem("token");
-    
 
     const handleSave = async () => {
         const newMood = {
@@ -17,7 +17,7 @@ export default function CreateMoodPopup() {
         };
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/api/moods", {
+            const response = await fetch(`${API_BASE_URL}/api/moods`, {
                 method: 'POST',
                 headers: {
                     "Content-Type": "application/json",
@@ -70,3 +70,5 @@ export default function CreateMoodPopup() {
         </>
     );
 }
+
+

@@ -8,6 +8,8 @@ import Login from "./pages/Login";
 import Statistic from "./pages/Statistics";
 import EditProfile from "./pages/EditProfile";
 import Mood from "./pages/MoodAdmin";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
 
 function App() {
   return (
@@ -23,6 +25,8 @@ function App() {
         </Route>
         <Route path="/register" element={<Register />} />
         <Route path='/login' element={<Login />} />
+        <Route path='/forgot-password' element={<ForgotPassword />}></Route>
+        <Route path='/reset-password' element={<ResetPassword />} />
       </Routes>
     </BrowserRouter>
   );

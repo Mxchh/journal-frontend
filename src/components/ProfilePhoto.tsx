@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../lib/api";
 import "./ProfilePhoto.css";
 import { useEffect, useRef, useState } from "react";
 import profileImage from "../assets/default-profile.jpg";
@@ -18,7 +19,7 @@ export default function ProfilePhoto({ userId, size = 40 }: ProfilePhotoProps) {
     if (!profileId) return;
 
     const token = localStorage.getItem("token");
-    fetch(`http://127.0.0.1:8000/api/profile/${profileId}`, {
+    fetch(`${API_BASE_URL}/api/profile/${profileId}`, {
       headers: {
         Accept: "application/json",
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
@@ -34,7 +35,7 @@ export default function ProfilePhoto({ userId, size = 40 }: ProfilePhotoProps) {
           setPhotoUrl(
             photo.startsWith("http")
               ? photo
-              : `http://127.0.0.1:8000/storage/${photo}`,
+              : `${API_BASE_URL}/storage/${photo}`,
           );
         }
       })
@@ -91,3 +92,5 @@ export default function ProfilePhoto({ userId, size = 40 }: ProfilePhotoProps) {
     </div>
   );
 }
+
+
