@@ -10,6 +10,7 @@ import EditProfile from "./pages/EditProfile";
 import Mood from "./pages/MoodAdmin";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
   return (
@@ -22,6 +23,7 @@ function App() {
           <Route path="/statistic" element={<Statistic/>}></Route>
           <Route path="/profile" element={<EditProfile />} />
           <Route path="/moods" element={<Mood />}></Route>
+          <Route path="/admin-dashboard" element={<AdminDashboard/>}></Route>
         </Route>
         <Route path="/register" element={<Register />} />
         <Route path='/login' element={<Login />} />

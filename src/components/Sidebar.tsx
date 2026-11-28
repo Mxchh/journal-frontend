@@ -28,6 +28,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
             <Link to="/">Dashboard</Link>
             <Link to="/statistic">Statistic</Link>
             <Link to="/moods">Mood Admin</Link>
+            <Link to="/admin-dashboard">Admin Dashboard</Link>
           </nav>
           <button className="sidebar-logout" onClick={handleLogout}>Logout</button>
         </div>

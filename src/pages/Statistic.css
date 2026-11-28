@@ -9,7 +9,7 @@
   justify-content: flex-start;
   gap: 28px;
   color: #243b4a;
-  background: #f3f5f7;
+  background: transparent;
 }
 
 .statistic-title {

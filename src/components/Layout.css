@@ -7,7 +7,11 @@
   --sidebar-width: 64px;
   min-height: 100vh;
   color: var(--theme-ink);
-  background: var(--theme-page);
+  background-color: var(--theme-page);
+  background-image: url("../assets/homepage-background.jpg");
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 .app-shell.sidebar-open {
