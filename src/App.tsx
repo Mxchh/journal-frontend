@@ -11,6 +11,7 @@ import Mood from "./pages/MoodAdmin";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import AdminDashboard from "./pages/AdminDashboard";
+import "./responsive.css";
 
 function App() {
   return (

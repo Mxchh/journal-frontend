@@ -9,6 +9,7 @@ type SidebarProps = {
 
 export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
   const navigate = useNavigate();
+  const role = localStorage.getItem("role");
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -25,10 +26,10 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
         <div className="sidebar-content">
           <h2>Journal</h2>
           <nav aria-label="Main navigation">
-            <Link to="/">Dashboard</Link>
-            <Link to="/statistic">Statistic</Link>
-            <Link to="/moods">Mood Admin</Link>
-            <Link to="/admin-dashboard">Admin Dashboard</Link>
+            {role === "user" && <Link to="/">Dashboard</Link>}
+            {role === "user" && <Link to="/statistic">Statistic</Link>}
+            {role === "admin" && <Link to="/admin-dashboard">Admin Dashboard</Link>}
+            {role === "admin" && <Link to="/moods">Mood Admin</Link>}
           </nav>
           <button className="sidebar-logout" onClick={handleLogout}>Logout</button>
         </div>
