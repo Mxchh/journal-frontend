@@ -19,12 +19,14 @@ interface Props {
   journal: Journal;
   isOpen: boolean;
   onClose: () =>void;
+  onSaved: (journal: Journal) => void;
 }
 
 function EditJournalPopup({
     journal,
     isOpen,
     onClose,
+    onSaved,
 }:Props){
 
     const [getMoods, setGetMoods] = useState<Mood[]>([]);
@@ -92,6 +94,7 @@ useEffect(() => {
 
             if (response.ok) {
                 alert("Entry Edited!");
+                onSaved(data.data);
                 onClose();
             }
         }

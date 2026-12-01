@@ -30,8 +30,13 @@
 }
 
 @media (max-width: 600px) {
+  .app-shell,
   .app-shell.sidebar-open {
-    --sidebar-width: 200px;
+    --sidebar-width: 0px;
+  }
+
+  .app-main {
+    margin-left: 0;
   }
 }
 

@@ -9,7 +9,19 @@ interface Mood {
     color:string,
 }
 
-function NewEntryPopup() {
+interface Journal {
+  id: number;
+  date: string;
+  title: string;
+  mood: string;
+  description: string;
+}
+
+interface Props {
+  onCreated?: (journal: Journal) => void;
+}
+
+function NewEntryPopup({ onCreated }: Props) {
   const [showModal, setShowModal] = useState(false);
   const [date, setDate] = useState("");
   const [title, setTitle] = useState("");
@@ -66,6 +78,7 @@ function NewEntryPopup() {
       console.log(data);
 
       if (response.ok) {
+        onCreated?.(data.data);
         alert("Entry Saved!");
     setShowModal(false);
 

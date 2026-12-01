@@ -19,6 +19,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
 
   return (
     <aside className={`sidebar ${isOpen ? "open" : "closed"}`}>
+      {isOpen && <button className="sidebar-backdrop" type="button" aria-label="Close navigation menu" onClick={onToggle} />}
       <button className="menu-btn" onClick={onToggle} aria-label={isOpen ? "Close sidebar" : "Open sidebar"} aria-expanded={isOpen}>
         ☰
       </button>
@@ -28,6 +29,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
           <nav aria-label="Main navigation">
             {role === "user" && <Link to="/">Dashboard</Link>}
             {role === "user" && <Link to="/statistic">Statistic</Link>}
+            {role === "user" && <Link to="/planner">Planner</Link>}
             {role === "admin" && <Link to="/admin-dashboard">Admin Dashboard</Link>}
             {role === "admin" && <Link to="/moods">Mood Admin</Link>}
           </nav>

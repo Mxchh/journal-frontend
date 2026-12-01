@@ -12,6 +12,7 @@ import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import AdminDashboard from "./pages/AdminDashboard";
 import "./responsive.css";
+import PlannerPage from "./pages/Planner";
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/profile" element={<EditProfile />} />
           <Route path="/moods" element={<Mood />}></Route>
           <Route path="/admin-dashboard" element={<AdminDashboard/>}></Route>
+          <Route path="/planner" element={<PlannerPage/>}></Route>
         </Route>
         <Route path="/register" element={<Register />} />
         <Route path='/login' element={<Login />} />

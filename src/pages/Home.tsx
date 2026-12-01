@@ -97,9 +97,7 @@ function Home() {
         },
       );
       if (response.ok) {
-        setJournals(
-          journals.filter((journal: any) => journal.id !== selectedId),
-        );
+        setJournals((currentJournals) => currentJournals.filter((journal) => journal.id !== selectedId));
 
         setShowDelete(false);
         setSelectedId(null);
@@ -109,6 +107,16 @@ function Home() {
     } catch (error) {
       console.error("Delete failed: ", error);
     }
+  };
+
+  const handleJournalCreated = (journal: Journal) => {
+    setJournals((currentJournals) => [journal, ...currentJournals]);
+  };
+
+  const handleJournalUpdated = (updatedJournal: Journal) => {
+    setJournals((currentJournals) => currentJournals.map((journal) =>
+      journal.id === updatedJournal.id ? updatedJournal : journal
+    ));
   };
 
   return (
@@ -121,7 +129,7 @@ function Home() {
               <p>Your Journal Entries</p>
             </div>
           </div>
-          <NewEntryPopup />
+          <NewEntryPopup onCreated={handleJournalCreated} />
         </div>
         <StreakCard
           current_streak={streak.current_streak}
@@ -223,6 +231,7 @@ function Home() {
           <EditJournalPopup
             journal={selectedJournal}
             isOpen={showEdit}
+            onSaved={handleJournalUpdated}
             onClose={() => {
               setShowEdit(false);
               setSelectedJournal(null);
