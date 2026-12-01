@@ -27,7 +27,7 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
         <div className="sidebar-content">
           <h2>Journal</h2>
           <nav aria-label="Main navigation">
-            {role === "user" && <Link to="/">Dashboard</Link>}
+            {role === "user" && <Link to="/home">Dashboard</Link>}
             {role === "user" && <Link to="/statistic">Statistic</Link>}
             {role === "user" && <Link to="/planner">Planner</Link>}
             {role === "admin" && <Link to="/admin-dashboard">Admin Dashboard</Link>}

@@ -19,7 +19,7 @@ function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<Layout />}>
-          <Route path="/" element={<Home />} />
+          <Route path="/home" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/logout" element={<Logout />} />
           <Route path="/statistic" element={<Statistic/>}></Route>
@@ -28,6 +28,7 @@ function App() {
           <Route path="/admin-dashboard" element={<AdminDashboard/>}></Route>
           <Route path="/planner" element={<PlannerPage/>}></Route>
         </Route>
+        <Route path="/" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path='/login' element={<Login />} />
         <Route path='/forgot-password' element={<ForgotPassword />}></Route>

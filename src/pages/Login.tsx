@@ -35,7 +35,7 @@ export default function Login() {
         const token = localStorage.getItem("token");
         console.log("Token:", token);
         alert("Login successfully!");
-        navigate("/");
+        navigate("/home");
       } else {
         alert(data.message || "Login failed");
       }

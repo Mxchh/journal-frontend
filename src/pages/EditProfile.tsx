@@ -111,7 +111,7 @@ export default function EditProfile() {
       setNewPassword("");
       setConfirmPassword("");
       alert("Edit profile successfully!");
-      navigate("/");
+      navigate("/home");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save profile.");
     } finally {
