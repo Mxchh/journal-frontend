@@ -35,7 +35,7 @@ export default function Login() {
         const token = localStorage.getItem("token");
         console.log("Token:", token);
         alert("Login successfully!");
-        navigate("/home");
+        navigate(data.user.role === "admin" ? "/admin-dashboard" : "/home");
       } else {
         alert(data.message || "Login failed");
       }
