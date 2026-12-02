@@ -91,6 +91,10 @@
   color: #fff;
 }
 
+.sidebar-backdrop {
+  display: none;
+}
+
 @media (max-width: 600px) {
   .sidebar,
   .sidebar.closed,
@@ -151,6 +155,7 @@
   }
 
   .sidebar-backdrop {
+    display: block;
     position: fixed;
     z-index: 301;
     inset: 0;
