@@ -1,5 +1,5 @@
 import { API_BASE_URL } from "../lib/api";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import "./Home.css";
 import NewEntryPopup from "../components/NewEntryPopup";
 import DeleteConfirmation from "../components/DeleteConfirmation";
@@ -14,6 +14,11 @@ interface Journal {
   description: string;
 }
 
+interface MoodColor {
+  mood: string;
+  color: string;
+}
+
 interface StreakProps {
   current_streak: number;
   week_progress: number;
@@ -21,6 +26,7 @@ interface StreakProps {
 }
 function Home() {
   const [journals, setJournals] = useState<Journal[]>([]);
+  const [moodColors, setMoodColors] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
   const [showDelete, setShowDelete] = useState(false);
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -36,26 +42,26 @@ function Home() {
   const username = localStorage.getItem("username");
   console.log("stored username:", username);
 
-  useEffect(() => {
-    const fetchStreak = async () => {
-      try {
-        const token = localStorage.getItem("token");
+  const fetchStreak = useCallback(async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const response = await fetch(`${API_BASE_URL}/api/streak`, {
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-        const response = await fetch(`${API_BASE_URL}/api/streak`, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        });
-
-        const data = await response.json();
-        setStreak(data);
-      } catch (error) {
-        console.error("Something went wrong:", error);
-      }
-    };
-
-    fetchStreak();
+      if (!response.ok) throw new Error("Failed to fetch streak");
+      setStreak(await response.json());
+    } catch (error) {
+      console.error("Something went wrong:", error);
+    }
   }, []);
+
+  useEffect(() => {
+    void fetchStreak();
+  }, [fetchStreak]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -78,6 +84,24 @@ function Home() {
       .catch((error) => {
         setError(error.message);
       });
+  }, []);
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    fetch(`${API_BASE_URL}/api/moods`, {
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error("Failed to fetch mood colors");
+        return response.json();
+      })
+      .then((moods: MoodColor[]) => {
+        setMoodColors(Object.fromEntries(moods.map(({ mood, color }) => [mood, color])));
+      })
+      .catch((error) => console.error("Unable to load mood colors:", error));
   }, []);
 
 
@@ -111,6 +135,7 @@ function Home() {
 
   const handleJournalCreated = (journal: Journal) => {
     setJournals((currentJournals) => [journal, ...currentJournals]);
+    void fetchStreak();
   };
 
   const handleJournalUpdated = (updatedJournal: Journal) => {
@@ -140,7 +165,11 @@ function Home() {
           {error && <p className="error">error</p>}
 
           {journals.map((journal) => (
-            <div className="journal-card" key={journal.id}>
+            <div
+              className="journal-card"
+              key={journal.id}
+              style={{ "--journal-mood-color": moodColors[journal.mood] || "#168bff" } as React.CSSProperties}
+            >
               <div className="journal-date">{journal.date}</div>
               <div className="journal-title">{journal.title}</div>
               <div className="journal-mood">{journal.mood}</div>

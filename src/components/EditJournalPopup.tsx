@@ -1,6 +1,7 @@
 import { API_BASE_URL } from "../lib/api";
 import { useState, useEffect } from "react";
 import "./MoodJournalForm.css";
+import MoodSelect from "./MoodSelect";
 
 interface Journal {
   id: number;
@@ -127,15 +128,11 @@ useEffect(() => {
             </div>
             <div className="mood">
                 <p>Mood</p>
-                <select name="mood" id="mood" value={mood} onChange={(e)=>setMood(e.target.value)}>
-                  <option value="">Select a mood</option>
-                  {mood && !getMoods.some((item) => item.mood === mood) && (
-                    <option value={mood}>{mood}</option>
-                  )}
-                  {getMoods.map((item)=>(
-                    <option key={item.id} value={item.mood}>{item.mood}</option>
-                  ))}
-                </select>
+                <MoodSelect
+                  value={mood}
+                  options={[...new Set([mood, ...getMoods.map((item) => item.mood)].filter(Boolean))]}
+                  onChange={setMood}
+                />
             </div>
             <div className="description">
               <p>Journal Entry</p>

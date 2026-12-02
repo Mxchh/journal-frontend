@@ -95,10 +95,11 @@
   display: none;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .sidebar,
   .sidebar.closed,
   .sidebar.open {
+    z-index: 1200;
     inset: 0 auto auto 0;
     width: 100%;
     height: 0;
@@ -110,7 +111,7 @@
 
   .sidebar .menu-btn {
     position: fixed;
-    z-index: 303;
+    z-index: 1203;
     top: 8px;
     left: 10px;
     display: grid;
@@ -131,7 +132,7 @@
 
   .sidebar .sidebar-content {
     position: fixed;
-    z-index: 302;
+    z-index: 1202;
     inset: 0 auto 0 0;
     width: min(82vw, 300px);
     padding: 76px 20px 24px;
@@ -157,7 +158,7 @@
   .sidebar-backdrop {
     display: block;
     position: fixed;
-    z-index: 301;
+    z-index: 1201;
     inset: 0;
     width: 100%;
     height: 100%;

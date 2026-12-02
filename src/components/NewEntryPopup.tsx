@@ -2,6 +2,7 @@ import { API_BASE_URL } from "../lib/api";
 import "./NewEntryPopup.css";
 import "./MoodJournalForm.css";
 import { useState, useEffect } from "react";
+import MoodSelect from "./MoodSelect";
 
 interface Mood {
     mood: string,
@@ -121,12 +122,7 @@ function NewEntryPopup({ onCreated }: Props) {
             </div>
             <div className="mood">
                 <p>Mood</p>
-                <select name="mood" id="mood" value={mood} onChange={(e)=>setMood(e.target.value)}>
-                  <option value="">Select a mood</option>
-                  {getMoods.map((item)=>(
-                    <option key={item.id} value={item.mood}>{item.mood}</option>
-                  ))}
-                </select>
+                <MoodSelect value={mood} options={getMoods.map((item) => item.mood)} onChange={setMood} />
             </div>
             <div className="description">
               <p>Journal Entry</p>

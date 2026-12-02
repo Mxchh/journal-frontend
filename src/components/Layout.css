@@ -29,7 +29,7 @@
   min-width: 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .app-shell,
   .app-shell.sidebar-open {
     --sidebar-width: 0px;

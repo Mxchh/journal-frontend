@@ -17,6 +17,10 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
     navigate("/login");
   };
 
+  const closeOnMobileNavigation = () => {
+    if (isOpen && window.matchMedia("(max-width: 900px)").matches) onToggle();
+  };
+
   return (
     <aside className={`sidebar ${isOpen ? "open" : "closed"}`}>
       {isOpen && <button className="sidebar-backdrop" type="button" aria-label="Close navigation menu" onClick={onToggle} />}
@@ -27,11 +31,11 @@ export default function Sidebar({ isOpen, onToggle }: SidebarProps) {
         <div className="sidebar-content">
           <h2>Journal</h2>
           <nav aria-label="Main navigation">
-            {role === "user" && <Link to="/home">Dashboard</Link>}
-            {role === "user" && <Link to="/statistic">Statistic</Link>}
-            {role === "user" && <Link to="/planner">Planner</Link>}
-            {role === "admin" && <Link to="/admin-dashboard">Admin Dashboard</Link>}
-            {role === "admin" && <Link to="/moods">Mood Admin</Link>}
+            {role === "user" && <Link to="/home" onClick={closeOnMobileNavigation}>Dashboard</Link>}
+            {role === "user" && <Link to="/statistic" onClick={closeOnMobileNavigation}>Statistic</Link>}
+            {role === "user" && <Link to="/planner" onClick={closeOnMobileNavigation}>Planner</Link>}
+            {role === "admin" && <Link to="/admin-dashboard" onClick={closeOnMobileNavigation}>Admin Dashboard</Link>}
+            {role === "admin" && <Link to="/moods" onClick={closeOnMobileNavigation}>Mood Admin</Link>}
           </nav>
           <button className="sidebar-logout" onClick={handleLogout}>Logout</button>
         </div>

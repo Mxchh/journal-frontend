@@ -28,7 +28,7 @@ body {
 }
 
 .home-container .journal-header h3 {
-    color: rgb(51, 129, 255);
+    color: rgba(173, 51, 255, 0.868);
     font-weight: 300;
 }
 
@@ -51,6 +51,16 @@ body {
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
     transition: all 0.2s ease;
     border-radius: 10px;
+}
+
+.home-container .journal-grid .journal-card .journal-mood {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--journal-mood-color, #168bff) 16%, white);
+    color: var(--journal-mood-color, #168bff);
+    font-weight: 700;
 }
 
 .home-container .journal-grid .journal-card:hover {
