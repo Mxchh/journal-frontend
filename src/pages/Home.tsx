@@ -23,6 +23,7 @@ interface StreakProps {
   current_streak: number;
   week_progress: number;
   week_days: boolean[];
+  week_dates: number[];
 }
 function Home() {
   const [journals, setJournals] = useState<Journal[]>([]);
@@ -37,6 +38,7 @@ function Home() {
     current_streak: 0,
     week_progress: 0,
     week_days: [],
+    week_dates: [],
   });
 
   const username = localStorage.getItem("username");
@@ -160,6 +162,7 @@ function Home() {
           current_streak={streak.current_streak}
           week_progress={streak.week_progress}
           week_days={streak.week_days}
+          week_dates={streak.week_dates}
         />
         <div className="journal-grid">
           {error && <p className="error">error</p>}

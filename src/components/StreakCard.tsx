@@ -4,20 +4,16 @@ interface StreakProps {
   current_streak: number;
   week_progress: number;
   week_days: boolean[];
+  week_dates: number[];
 }
 
 export default function StreakCard({
   current_streak,
   week_progress,
   week_days,
+  week_dates,
 }: StreakProps) {
   const dayNames = ["M", "T", "W", "T", "F", "S", "S"];
-
-  const last7Dates = [...Array(7)].map((_, index) => {
-    const date = new Date();
-    date.setDate(date.getDate() - (6 - index));
-    return date.getDate();
-  });
 
   return (
     <div className="streak-card">
@@ -45,7 +41,7 @@ export default function StreakCard({
                 {week_days[index] ? "✓" : ""}
               </div>
 
-              <small>{last7Dates[index]}</small>
+              <small>{week_dates[index]}</small>
             </div>
           ))}
         </div>
