@@ -2,7 +2,7 @@
     box-sizing: border-box;
 }
 
-header {
+.app-main > header {
     width: 100%;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     position: sticky;
@@ -31,13 +31,13 @@ body {
     font-size: 24px;
 }
 
-header nav {
+.app-main > header nav {
     display: flex;
     gap: 40px;
     align-items: center;
 }
 
-header nav button {
+.app-main > header nav button {
     background: none;
     border: none;
     padding: 0;
@@ -48,12 +48,12 @@ header nav button {
     font-family: inherit;
 }
 
-header nav button:hover,
-header nav a:hover {
+.app-main > header nav button:hover,
+.app-main > header nav a:hover {
     color: var(--theme-primary, #168bff);
 }
 
-header nav a {
+.app-main > header nav a {
     text-decoration: none;
     color: black;
     font-size: 20px;

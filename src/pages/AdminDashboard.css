@@ -164,17 +164,41 @@
 }
 
 @media (max-width: 560px) {
+  .admin-dashboard {
+    padding: 28px 12px 32px;
+  }
+
   .dashboard-header {
     align-items: flex-start;
     flex-direction: column;
-    padding: 18px;
+    gap: 8px;
+    margin-bottom: 16px;
+    padding: 20px 18px;
+  }
+
+  .dashboard-header h1 {
+    font-size: clamp(1.55rem, 7vw, 1.9rem);
+    line-height: 1.15;
+  }
+
+  .dashboard-subtitle {
+    font-size: 0.9rem;
+    line-height: 1.45;
   }
 
   .dashboard-metrics {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dashboard-metric-card {
+    min-height: 112px;
+    gap: 8px;
+    padding: 18px;
   }
 
   .dashboard-panel {
+    margin-top: 16px;
     padding: 18px;
   }
 }
