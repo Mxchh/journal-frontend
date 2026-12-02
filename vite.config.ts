@@ -4,4 +4,18 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://localhost',
+        changeOrigin: true,
+        rewrite: (path) => `/journal-backend/public/index.php${path}`,
+      },
+      '/storage': {
+        target: 'http://localhost',
+        changeOrigin: true,
+        rewrite: (path) => `/journal-backend/public${path}`,
+      },
+    },
+  },
 })
