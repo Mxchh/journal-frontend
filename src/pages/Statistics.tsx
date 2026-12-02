@@ -60,6 +60,7 @@ export default function Statistic() {
   });
 
   const [writingRhythm, setWritingRhythm] = useState<WritingRhythmItem[]>([]);
+  const [loadError, setLoadError] = useState("");
 
   const today = new Date(); //get date
   const monthLabel = today.toLocaleDateString("en", {
@@ -153,6 +154,7 @@ export default function Statistic() {
         );
       } catch (error) {
         console.error("Failed to get the journal entries", error);
+        setLoadError(error instanceof Error ? error.message : "Could not load your statistics.");
       } finally {
         setLoading(false);
       }
@@ -167,6 +169,7 @@ export default function Statistic() {
         <h1>Statistics</h1>
         <p>A gentle look at the thoughts and habits you've been building</p>
       </div>
+      {loadError && <p className="statistics-error" role="alert">{loadError}</p>}
       <div className="stats-overview">
         <div className="card">
           <h3>ENTRIES THIS MONTH</h3>
