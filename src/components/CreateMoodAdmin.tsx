@@ -3,9 +3,13 @@ import "./CreateMoodAdmin.css";
 import "./MoodJournalForm.css";
 import {useState} from "react";
 
+interface Mood {
+    mood: string;
+    id: number;
+    color: string;
+}
 
-
-export default function CreateMoodPopup() {
+export default function CreateMoodPopup({ onCreated }: { onCreated: (mood: Mood) => void }) {
     const [showModal, setShowModal] = useState(false);
     const [mood, setMood] = useState("");
     const [color, setColor] = useState("");
@@ -27,15 +31,16 @@ export default function CreateMoodPopup() {
                 body: JSON.stringify(newMood),
             });
 
-            const data = await response.json()
-            console.log(data);
+            const data = await response.json();
 
             if(response.ok){
-                alert("Create mood successfully");
+                onCreated(data.data);
                 setShowModal(false);
 
                 setMood("");
                 setColor("");
+            } else {
+                alert(data.message || "Could not create mood.");
             }
         }
         catch(error) {

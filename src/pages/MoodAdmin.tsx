@@ -26,6 +26,10 @@ export default function Mood() {
         ));
     };
 
+    const handleMoodCreated = (createdMood: Mood) => {
+        setMoods((currentMoods) => [...currentMoods, createdMood]);
+    };
+
     const handleDelete = async () => {
         if (!deletingMood || deleting) return;
 
@@ -99,7 +103,7 @@ export default function Mood() {
                     <h1>Mood List</h1>
                     <p className="mood-admin-subtitle">Manage the moods and colors available in your journal.</p>
                 </div>
-                <CreateMoodPopup/>
+                <CreateMoodPopup onCreated={handleMoodCreated}/>
             </div>
             {loading && <p className="mood-state">Loading moods...</p>}
             {!loading && error && <p className="mood-state mood-state-error">{error}</p>}
