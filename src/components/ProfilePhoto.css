@@ -24,10 +24,8 @@
 }
 
 .profile-popup {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 200;
+  position: fixed;
+  z-index: 2000;
   min-width: 176px;
   padding: 6px;
   border: 1px solid #e6e9ed;

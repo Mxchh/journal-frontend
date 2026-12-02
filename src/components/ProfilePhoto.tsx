@@ -3,6 +3,7 @@ import "./ProfilePhoto.css";
 import { useEffect, useRef, useState } from "react";
 import profileImage from "../assets/default-profile.jpg";
 import { Link } from "react-router-dom";
+import { createPortal } from "react-dom";
 
 type ProfilePhotoProps = {
   userId?: number | string;
@@ -12,7 +13,9 @@ type ProfilePhotoProps = {
 export default function ProfilePhoto({ userId, size = 40 }: ProfilePhotoProps) {
   const [photoUrl, setPhotoUrl] = useState<string>(profileImage);
   const [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
+  const [popupPosition, setPopupPosition] = useState({ top: 0, right: 0 });
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
   const profileId = userId ?? localStorage.getItem("userId");
 
   useEffect(() => {
@@ -46,7 +49,10 @@ export default function ProfilePhoto({ userId, size = 40 }: ProfilePhotoProps) {
     if (!menuOpen) return;
 
     const closeOnOutsideClick = (event: MouseEvent) => {
-      if (!menuRef.current?.contains(event.target as Node)) setMenuOpen(false);
+      const target = event.target as Node;
+      if (!triggerRef.current?.contains(target) && !popupRef.current?.contains(target)) {
+        setMenuOpen(false);
+      }
     };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMenuOpen(false);
@@ -61,14 +67,22 @@ export default function ProfilePhoto({ userId, size = 40 }: ProfilePhotoProps) {
   }, [menuOpen]);
 
   return (
-    <div className="profile-menu" ref={menuRef}>
+    <div className="profile-menu">
       <button
+        ref={triggerRef}
         className="profile-trigger"
         type="button"
         aria-label="Open profile menu"
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((open) => !open)}
+        onClick={() => {
+          const nextOpen = !menuOpen;
+          if (nextOpen && triggerRef.current) {
+            const rect = triggerRef.current.getBoundingClientRect();
+            setPopupPosition({ top: rect.bottom + 8, right: window.innerWidth - rect.right });
+          }
+          setMenuOpen(nextOpen);
+        }}
       >
         <img
           src={photoUrl}
@@ -78,8 +92,8 @@ export default function ProfilePhoto({ userId, size = 40 }: ProfilePhotoProps) {
           className="profile-photo"
         />
       </button>
-      {menuOpen && (
-        <div className="profile-popup" role="menu">
+      {menuOpen && createPortal(
+        <div className="profile-popup" role="menu" ref={popupRef} style={popupPosition}>
           <Link
             to="/profile"
             role="menuitem"
@@ -87,7 +101,8 @@ export default function ProfilePhoto({ userId, size = 40 }: ProfilePhotoProps) {
           >
             View profile
           </Link>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
