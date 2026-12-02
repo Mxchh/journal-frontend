@@ -1,6 +1,6 @@
 import { API_BASE_URL } from "../lib/api";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 
 export default function Register() {
@@ -8,6 +8,7 @@ export default function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+    const navigate = useNavigate();
 
   const handleRegister = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -40,6 +41,7 @@ export default function Register() {
         setUsername("");
         setPassword("");
         setConfirmPassword("");
+        navigate("/")
       }
     } catch (error) {
       console.error("Something went wrong: ", error);

@@ -1,5 +1,5 @@
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
-const productionApiUrl = configuredApiUrl || "https://journal-backend.onrender.com";
+const productionApiUrl = configuredApiUrl || "https://journal-mc1k.onrender.com";
 
 // In development, send requests to Vite's proxy so the browser avoids a CORS
 // request between localhost:5173 and the MAMP Apache server.
