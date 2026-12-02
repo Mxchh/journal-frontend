@@ -37,6 +37,30 @@
     font-size: 0.98rem;
 }
 
+.mood-search-filter {
+    width: min(100%, 220px);
+    margin: 0 0 16px;
+}
+
+.mood-search-filter input {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #d8e1ed;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #263648;
+    font: inherit;
+    font-size: 13px;
+}
+
+.mood-search-filter input:focus {
+    border-color: #3381ff;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(51, 129, 255, 0.14);
+}
+
 .mood-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));

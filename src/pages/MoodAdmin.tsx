@@ -19,6 +19,10 @@ export default function Mood() {
     const [deletingMood, setDeletingMood] = useState<Mood | null>(null);
     const [deleting, setDeleting] = useState(false);
     const [deleteError, setDeleteError] = useState("");
+    const [search, setSearch]= useState("");
+    const filteredMoods = moods.filter((item) =>
+        item.mood.toLowerCase().includes(search.trim().toLowerCase())
+    );
 
     const handleMoodUpdated = (updatedMood: Mood) => {
         setMoods((currentMoods) => currentMoods.map((item) =>
@@ -105,12 +109,15 @@ export default function Mood() {
                 </div>
                 <CreateMoodPopup onCreated={handleMoodCreated}/>
             </div>
+            <div className="mood-search-filter">
+                <input type="search" value={search} onChange={(e)=>setSearch(e.target.value)} aria-label="Search moods" placeholder="Search moods..." />
+            </div>
             {loading && <p className="mood-state">Loading moods...</p>}
             {!loading && error && <p className="mood-state mood-state-error">{error}</p>}
             {!loading && deleteError && <p role="alert" className="mood-state mood-state-error">{deleteError}</p>}
             {!loading && !error && (
             <div className="mood-grid">
-                    {moods.map((mood)=>(
+                    {filteredMoods.map((mood)=>(
                         <article className="mood-card" key={mood.id}>
                             <span className="mood-card-id">Mood {mood.id}</span>
                             <div className="mood-card-name-row">
@@ -135,6 +142,7 @@ export default function Mood() {
                         </article>
                     ))}
                     {moods.length === 0 && <p className="mood-state mood-empty">There are no moods available yet. Create your first mood to get started.</p>}
+                    {moods.length > 0 && filteredMoods.length === 0 && <p className="mood-state mood-empty">No moods match “{search}”.</p>}
             </div>
             )}
             {editingMood && (

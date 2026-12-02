@@ -33,6 +33,8 @@ function Home() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [selectedJournal, setSelectedJournal] = useState<Journal | null>(null);
   const [showEdit, setShowEdit] = useState(false);
+  const [search, setSearch] = useState("");
+  const [dateFilter, setDateFilter] = useState("");
 
   const [streak, setStreak] = useState<StreakProps>({
     current_streak: 0,
@@ -67,8 +69,12 @@ function Home() {
 
   useEffect(() => {
     const token = localStorage.getItem("token");
+    const params = new URLSearchParams();
 
-    fetch(`${API_BASE_URL}/api/journals`, {
+    if(search.trim())params.set("search", search.trim());
+    if(dateFilter)params.set("date", dateFilter);
+
+    fetch(`${API_BASE_URL}/api/journals?${params.toString()}`, {
       headers: {
         Accept: "application/json",
         Authorization: `Bearer ${token}`,
@@ -86,7 +92,7 @@ function Home() {
       .catch((error) => {
         setError(error.message);
       });
-  }, []);
+  }, [search, dateFilter]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -164,6 +170,19 @@ function Home() {
           week_days={streak.week_days}
           week_dates={streak.week_dates}
         />
+        <div className="filter">
+          <div className="search-filter">
+            <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} aria-label="Search journal title" placeholder="Search journal titles..." />
+          </div>
+          <div className="date-filter">
+            <input
+              type="date"
+              value={dateFilter}
+              onChange={(event) => setDateFilter(event.target.value)}
+              aria-label="Filter journals by date"
+            />
+          </div>
+        </div>
         <div className="journal-grid">
           {error && <p className="error">error</p>}
 

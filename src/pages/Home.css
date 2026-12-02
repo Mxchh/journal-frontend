@@ -37,6 +37,55 @@ body {
     font-size: large;
 }
 
+.home-container .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+.home-container .filter .search-filter {
+    width: min(100%, 220px);
+}
+
+.home-container .filter .date-filter {
+    width: min(100%, 160px);
+}
+
+.home-container .filter .search-filter input,
+.home-container .filter .date-filter input {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #d8e1ed;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #263648;
+    font: inherit;
+    font-size: 13px;
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+
+.home-container .filter .search-filter input::placeholder {
+    color: #8795a6;
+}
+
+.home-container .filter .search-filter input:focus,
+.home-container .filter .date-filter input:focus {
+    border-color: #3381ff;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(51, 129, 255, 0.14);
+}
+
+.home-container .filter input[type="date"] {
+    color-scheme: light;
+}
+
 .home-container .journal-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, 250px);
@@ -117,4 +166,14 @@ body {
     height: 1px;
     background-color: #ddd;
     margin: 10px 0;
+}
+
+@media (max-width: 560px) {
+    .home-container .filter {
+        gap: 8px;
+    }
+
+    .home-container .filter .search-filter {
+        width: min(100%, 220px);
+    }
 }
