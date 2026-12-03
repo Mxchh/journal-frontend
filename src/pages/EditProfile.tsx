@@ -1,6 +1,6 @@
 import { API_BASE_URL } from "../lib/api";
 import "./EditProfile.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 
 interface Profile {
@@ -20,6 +20,15 @@ export default function EditProfile() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
+  const photoInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    return () => {
+      if (photoPreview) URL.revokeObjectURL(photoPreview);
+    };
+  }, [photoPreview]);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -52,6 +61,26 @@ export default function EditProfile() {
       .finally(() => setLoading(false));
   }, []);
 
+  function handlePhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setError("Choose a JPG, PNG, or WebP image.");
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      setError("Image must be smaller than 2MB.");
+      return;
+    }
+
+    setError("");
+    setPhotoFile(file);
+    setPhotoPreview(URL.createObjectURL(file));
+  }
+
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
@@ -63,39 +92,32 @@ export default function EditProfile() {
     const token = localStorage.getItem("token");
     const userId = localStorage.getItem("userId");
 
-    const body: {
-      username: string;
-      email: string;
-      password?: string;
-      password_confirmation?: string;
-    } = {
-      username,
-      email,
-    };
+    const formData = new FormData();
+    formData.append("_method", "PATCH");
+    formData.append("username", username);
+    formData.append("email", email);
 
     if (newPassword) {
-      body.password = newPassword;
-      body.password_confirmation = confirmPassword;
+      formData.append("password", newPassword);
+      formData.append("password_confirmation", confirmPassword);
     }
+
+    if (photoFile) formData.append("profile_photo", photoFile);
+
     if (!token || !userId) {
       setError("Please log in again.");
       return;
     }
     setSaving(true);
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/profile/${userId}`,
-        {
-          method: "PATCH",
-          headers: {
-            Accept: "application/json",
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-
-          body: JSON.stringify(body),
+      const response = await fetch(`${API_BASE_URL}/api/profile/${userId}`, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          Authorization: `Bearer ${token}`,
         },
-      );
+        body: formData,
+      });
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
         throw new Error(data.message || "Could not save profile.");
@@ -108,6 +130,10 @@ export default function EditProfile() {
       if (data.user?.profile_photo !== undefined) {
         setProfilePhoto(data.user.profile_photo);
       }
+
+      setPhotoFile(null);
+      setPhotoPreview(null);
+      if (photoInputRef.current) photoInputRef.current.value = "";
       setNewPassword("");
       setConfirmPassword("");
       alert("Edit profile successfully!");
@@ -137,26 +163,41 @@ export default function EditProfile() {
         </div>
 
         <div className="profile-avatar-wrap">
-          {profilePhoto ? (
-            <img
-              className="profile-avatar"
-              src={
-                profilePhoto.startsWith("http")
-                  ? profilePhoto
-                  : `${API_BASE_URL}/storage/${profilePhoto}`
-              }
-              alt="Your profile"
-            />
-          ) : (
-            <div
-              className="profile-avatar profile-avatar-placeholder"
-              aria-label="No profile photo"
+          <div className="profile-avatar-picker">
+            <button
+              className="profile-avatar-button"
+              type="button"
+              onClick={() => photoInputRef.current?.click()}
+              aria-label="Change profile photo"
+              title="Change profile photo"
             >
-              {username.charAt(0).toUpperCase() || "?"}
-            </div>
-          )}
+              {photoPreview || profilePhoto ? (
+                <img
+                  className="profile-avatar"
+                  src={photoPreview || (profilePhoto!.startsWith("http")
+                    ? profilePhoto!
+                    : `${API_BASE_URL}/storage/${profilePhoto}`)}
+                  alt="Your profile"
+                />
+              ) : (
+                <span className="profile-avatar profile-avatar-placeholder">
+                  {username.charAt(0).toUpperCase() || "?"}
+                </span>
+              )}
+              <span className="profile-avatar-overlay">Change photo</span>
+            </button>
+            <input
+              ref={photoInputRef}
+              className="profile-photo-input"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={handlePhotoChange}
+              aria-label="Choose a profile photo"
+            />
+          </div>
           <div className="profile-photo-control">
             <span className="profile-username">{username}</span>
+            <span className="profile-photo-hint">Click your photo to change it</span>
           </div>
         </div>
 
@@ -205,8 +246,8 @@ export default function EditProfile() {
               {error}
             </p>
           )}
-            <button className="profile-submit" type="submit" disabled={saving}>
-              {saving ? "Saving…" : "Save changes"}
+          <button className="profile-submit" type="submit" disabled={saving}>
+            {saving ? "Saving…" : "Save changes"}
           </button>
         </form>
       </section>
