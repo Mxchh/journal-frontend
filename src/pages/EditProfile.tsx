@@ -129,6 +129,11 @@ export default function EditProfile() {
       localStorage.setItem("username", savedUsername);
       if (data.user?.profile_photo !== undefined) {
         setProfilePhoto(data.user.profile_photo);
+        window.dispatchEvent(
+          new CustomEvent("profile-photo-updated", {
+            detail: data.user.profile_photo,
+          }),
+        );
       }
 
       setPhotoFile(null);

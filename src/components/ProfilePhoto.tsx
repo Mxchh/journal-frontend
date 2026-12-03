@@ -20,6 +20,26 @@ export default function ProfilePhoto({ userId, size = 40 }: ProfilePhotoProps) {
 
   useEffect(() => {
     if (!profileId) return;
+    let isActive = true;
+    let photoWasUpdated = false;
+
+    const setPhoto = (photo: string | null) => {
+      setPhotoUrl(
+        photo
+          ? photo.startsWith("http")
+            ? photo
+            : `${API_BASE_URL}/storage/${photo}`
+          : profileImage,
+      );
+    };
+
+    const handlePhotoUpdated = (event: Event) => {
+      const customEvent = event as CustomEvent<string | null>;
+      photoWasUpdated = true;
+      setPhoto(customEvent.detail);
+    };
+
+    window.addEventListener("profile-photo-updated", handlePhotoUpdated);
 
     const token = localStorage.getItem("token");
     fetch(`${API_BASE_URL}/api/profile/${profileId}`, {
@@ -33,16 +53,18 @@ export default function ProfilePhoto({ userId, size = 40 }: ProfilePhotoProps) {
         return response.json();
       })
       .then((user) => {
+        if (!isActive || photoWasUpdated) return;
         const photo = user.user?.profile_photo;
-        if (photo) {
-          setPhotoUrl(
-            photo.startsWith("http")
-              ? photo
-              : `${API_BASE_URL}/storage/${photo}`,
-          );
-        }
+        setPhoto(photo ?? null);
       })
-      .catch(() => setPhotoUrl(profileImage));
+      .catch(() => {
+        if (isActive && !photoWasUpdated) setPhoto(null);
+      });
+
+    return () => {
+      isActive = false;
+      window.removeEventListener("profile-photo-updated", handlePhotoUpdated);
+    };
   }, [profileId]);
 
   useEffect(() => {

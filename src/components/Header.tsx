@@ -13,7 +13,7 @@ function Header({ title, userId }: HeaderProps) {
       <div className="container">
         <h1>{title}</h1>
         <div className="profile-image">
-          <ProfilePhoto userId={userId} size={40} />
+          <ProfilePhoto userId={userId} size={56} />
         </div>
       </div>
     </header>
