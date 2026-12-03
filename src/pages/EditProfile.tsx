@@ -20,6 +20,7 @@ export default function EditProfile() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [processingPhoto, setProcessingPhoto] = useState(false);
   const [photoFile, setPhotoFile] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const photoInputRef = useRef<HTMLInputElement>(null);
@@ -61,7 +62,7 @@ export default function EditProfile() {
       .finally(() => setLoading(false));
   }, []);
 
-  function handlePhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
+  async function handlePhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
 
     if (!file) return;
@@ -71,14 +72,64 @@ export default function EditProfile() {
       return;
     }
 
-    if (file.size > 2 * 1024 * 1024) {
-      setError("Image must be smaller than 2MB.");
-      return;
-    }
-
     setError("");
-    setPhotoFile(file);
-    setPhotoPreview(URL.createObjectURL(file));
+    setProcessingPhoto(true);
+    try {
+      const uploadFile = file.size > 1.8 * 1024 * 1024
+        ? await compressProfilePhoto(file)
+        : file;
+
+      if (uploadFile.size > 2 * 1024 * 1024) {
+        throw new Error("This photo is still larger than 2MB after compression. Please choose another photo.");
+      }
+
+      setPhotoFile(uploadFile);
+      setPhotoPreview(URL.createObjectURL(uploadFile));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not prepare this photo for upload.");
+      e.target.value = "";
+    } finally {
+      setProcessingPhoto(false);
+    }
+  }
+
+  async function compressProfilePhoto(file: File): Promise<File> {
+    const objectUrl = URL.createObjectURL(file);
+    try {
+      const image = new Image();
+      await new Promise<void>((resolve, reject) => {
+        image.onload = () => resolve();
+        image.onerror = () => reject(new Error("Could not read this image. Please try a JPG, PNG, or WebP photo."));
+        image.src = objectUrl;
+      });
+
+      const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+      canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+      const context = canvas.getContext("2d");
+      if (!context) throw new Error("Photo compression is not supported in this browser.");
+
+      // Flatten transparency onto white so transparent PNG/WebP photos remain usable as JPEG.
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+      for (const quality of [0.86, 0.78, 0.7, 0.62]) {
+        const blob = await new Promise<Blob | null>((resolve) =>
+          canvas.toBlob(resolve, "image/jpeg", quality),
+        );
+        if (blob && blob.size <= 1.8 * 1024 * 1024) {
+          return new File([blob], `${file.name.replace(/\.[^.]+$/, "")}.jpg`, {
+            type: "image/jpeg",
+            lastModified: Date.now(),
+          });
+        }
+      }
+      throw new Error("This photo is still too large after compression. Please choose another photo.");
+    } finally {
+      URL.revokeObjectURL(objectUrl);
+    }
   }
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -251,8 +302,8 @@ export default function EditProfile() {
               {error}
             </p>
           )}
-          <button className="profile-submit" type="submit" disabled={saving}>
-            {saving ? "Saving…" : "Save changes"}
+          <button className="profile-submit" type="submit" disabled={saving || processingPhoto}>
+            {processingPhoto ? "Preparing photo…" : saving ? "Saving…" : "Save changes"}
           </button>
         </form>
       </section>
